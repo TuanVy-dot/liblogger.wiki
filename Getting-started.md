@@ -72,6 +72,28 @@ const char *LOGGER_INFO_LABELS[] = {
 
 Undefined labels are ignored. To escape brackets, use /[ and /]. ANSI escape sequences must be prefixed with / to avoid being treated as labels.
 
+For coloring, there are 3 main functions for this purpose.
+```C
+void logger_level_color(const log_level_t level, const char *ansi_code);
+void logger_level_color_default(void);
+void logger_level_color_reset(void);
+```
+They are self-explanatory are they? `logger_level_color` change the color of a level label into what provided in `ansi_code`. Technically, they are just prefix the label, so can be anything, if `ansi_code` is `level: `, it result in `level: INFO\[033`. So more flexible than you might think it is.
+
+`logger_level_color_default` will set everything to the defined colors, by default without calling any coloring functions it is none, if you want to use the default set of colors, you have to call this.
+
+`logger_level_color_reset` back to the original state, which mean nothing.
+
+To change any value in the LOGGER, use those functions
+```C
+void logger_change_file(LOGGER *logger, const FILE *file);
+void logger_change_format(LOGGER *logger, const char *format);
+void logger_change_level(LOGGER *logger, const int level);
+void logger_change_ref(LOGGER *logger, const char *ref);
+void logger_change_rffl(LOGGER *logger, const char *ref, const FILE *file, const char *format, const int level);
+```
+It should be obvious how they are used, but you can paste `NULL` or `-1` to make them unchanged by the way. `logger_change_format` will free the format linked list for you, but `logger_change_ref` does not. `logger_change_rffl` change `ref, file, format, level` in a single call, and as I said, `NULL` and `-1` for unchanged.
+
 4. Logging Messages
 
 To print messages, use the following function and macros:
