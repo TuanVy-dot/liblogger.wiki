@@ -70,7 +70,7 @@ const char *LOGGER_INFO_LABELS[] = {
 };
 ```
 
-Undefined labels are ignored. To escape brackets, use /[ and /]. ANSI escape sequences must be prefixed with / to avoid being treated as labels.
+To note that it is a label, simply enclose in brackets. Undefined labels are ignored. To escape brackets, use /[ and /]. ANSI escape sequences must be prefixed with / to avoid being treated as labels.
 
 For coloring, there are 3 main functions for this purpose.
 ```C
