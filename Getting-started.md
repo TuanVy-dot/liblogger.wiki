@@ -54,6 +54,11 @@ mylg = logger_create(...);
 
 This function allocates memory and initializes everything you need. Always check for a return value of `NULL`, as memory allocation might fail. If you provide `NULL` parameters, the behavior is undefined, leading to potential ***segmentation faults***.
 
+Free a logger using `logger_remove`
+```C
+void logger_remove(LOGGER *logger);
+```
+
 3. Configuration
 
 If the `DEFAULT_LOG_FORMAT` does not suit your needs, you can customize it. The library includes a built-in parser in the static function logger_formatter, which converts the provided format string into a linked list structure. This allows easy access for printing. It is static and is not accessible outside, it is automatically called in the `logger_create` function, you only need to give it a valid string.
@@ -80,7 +85,16 @@ void logger_level_color_reset(void);
 ```
 They are self-explanatory are they? `logger_level_color` change the color of a level label into what provided in `ansi_code`. Technically, they are just prefix the label, so can be anything, if `ansi_code` is `level: `, it result in `level: INFO\[033`. So more flexible than you might think it is.
 
-`logger_level_color_default` will set everything to the defined colors, by default without calling any coloring functions it is none, if you want to use the default set of colors, you have to call this.
+`logger_level_color_default` will set everything to the default set of colors. Defined as:
+```C
+#define LOGGER_DEFAULT_TRACE   "\033[0;37m"  // Light Gray
+#define LOGGER_DEFAULT_DEBUG   "\033[0;34m"  // Blue
+#define LOGGER_DEFAULT_INFO    "\033[0;32m"  // Green
+#define LOGGER_DEFAULT_WARNING "\033[0;33m"  // Yellow
+#define LOGGER_DEFAULT_ERROR   "\033[0;31m"  // Red
+#define LOGGER_DEFAULT_FATAL   "\033[1;31m"  // Bold Red
+#define LOGGER_RESET           "\033[0m"      // Reset Color
+```
 
 `logger_level_color_reset` back to the original state, which mean nothing.
 
