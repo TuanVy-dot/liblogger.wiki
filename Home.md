@@ -14,7 +14,7 @@ Key features:
 2. Dynamic Formatting: Supports dynamic formatting using keywords (e.g., REF, LEVEL, FILENAME, LINE, DATE, TIME, MSG) to customize log messages with dynamic infomations.
 
 
-3. Custom Log Levels: Offers multiple log levels (TRACE, DEBUG, INFO, WARNING, ERROR, FATAL) to filter log messages based on importance.
+3. Custom Log Levels: Offers multiple [[log levels]](Log levels) (TRACE, DEBUG, INFO, WARNING, ERROR, FATAL) to filter log messages based on importance.
 
 
 4. ANSI Color Support: Allows ANSI escape codes for colored output in log messages, improving readability. Users can define custom colors for different log levels.
