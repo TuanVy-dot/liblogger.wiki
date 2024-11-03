@@ -36,11 +36,17 @@ The scope depends on what you want.
 LOGGER *logger_create(const char *ref, const FILE *file, const char *format, const log_level_t level);
 ```
 
+E.g 
+```C
+mylg = logger_create(...);
+```
+
 This function will allocate memory and initialize everything you need. Be careful and check for the return value of `NULL` because memory allocation might fail.
 
 The function does not check nothing about what you provided, so if you give it `NULL`, nothing will happen until it get dereference and a segmentation fault occur, so be a good boy and do what you supposed to.
 
 3. Configuration 
+
 If you don't like the `DEFAULT_LOG_FORMAT` or just want to make it yourself, here's how you can do it.
 
 I built-in a parser in the static function `logger_formatter` that will automatically call in `logger_create` and is hidden from outside. It will convert the string provided by `const char *format` into a linked list structure that can easily be access by `__logger_msg__` to print the appropriate infomations. The logic is quite simple. Example:
