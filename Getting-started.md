@@ -26,7 +26,7 @@ Let just get started.
 
 For example you can just say:
 ```C
-LOGGER mylg*;
+LOGGER *mylg;
 ```
 
 The scope depends on what you want.
