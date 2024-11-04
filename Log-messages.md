@@ -7,31 +7,49 @@ void __logger_msg__(const char *fname, int line, const LOGGER *logger, const log
 ```
 This function is really important because it gather informations from any source file that called it to get dynamic infomations. Such as file names and line number. That make it very long and absolutely unpractical to call directly.
 
-## Do what instead?
-Instead of directly call `__logger_msg__`, some macros are defined for easy logging.
+## Do what then?
 
-### logger_msg macro
-The `logger_msg` macro is simply a macro that call `__logger_msg__` with file name and line number. Defined as:
-```C
-#define logger_log(logger, level, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, level, msg, ##__VA_ARGS__)
-```
-Calling this, you can simply put the logger, level of log message and the message itself, which support formatted strings, make it a better printf!
+For your convenience, liblogger provides two sets of macros for logging, one with formatted strings and one without, note that it is necessary to have two of them because standard C don't allow variadic macros to get 0 arguements. That's why you always have to provide at least one to actually use it. Making it necessary to have the second set of macros that simply log the normal string.
 
-### logger_[level] macros
-Liblogger also defined a set of macros that make it even simpler! Those macro itself contain level infomations, meaning you can just put the logger and the message, which also support formatted strings.
 ```C
-#define logger_trace(logger, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, TRACE, msg, ##__VA_ARGS__)
-#define logger_debug(logger, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, DEBUG, msg, ##__VA_ARGS__)
-#define logger_info(logger, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, INFO, msg, ##__VA_ARGS__)
-#define logger_warning(logger, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, WARNING, msg, ##__VA_ARGS__)
-#define logger_error(logger, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, ERROR, msg, ##__VA_ARGS__)
-#define logger_fatal(logger, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, FATAL, msg, ##__VA_ARGS__)
+#define logger_logf(logger, level, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, level, msg, __VA_ARGS__)
+
+#define logger_tracef(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, TRACE, msg, __VA_ARGS__)
+#define logger_debugf(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, DEBUG, msg, __VA_ARGS__)
+#define logger_infof(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, INFO, msg, __VA_ARGS__)
+#define logger_warningf(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, WARNING, msg, __VA_ARGS__)
+#define logger_errorf(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, ERROR, msg, __VA_ARGS__)
+#define logger_fatalf(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, FATAL, msg, __VA_ARGS__)
 ```
-And that are everything about logging messages, as intended, the library focus on ease of use and no fancy things, simply a better way to use printf.
+
+Those are the formatted logging macros, `logger_msg` give you the ability to give the level, and the others simply get the levels for you. You must provide the logger because it contain every configuration the logging process need. Coloring is automatic, and you must provide at least one variadic argument. The second set without variadic arguments is
+
+```C
+#define logger_log(logger, level, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, level, msg)
+
+#define logger_trace(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, TRACE, msg)
+#define logger_debug(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, DEBUG, msg)
+#define logger_info(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, INFO, msg)
+#define logger_warning(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, WARNING, msg)
+#define logger_error(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, ERROR, msg)
+#define logger_fatal(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, FATAL, msg)
+```
+
+It pretty much the same except you don't have to provide any arguements, all you need is a string.
+
+---
+That is everything you need about logging.
