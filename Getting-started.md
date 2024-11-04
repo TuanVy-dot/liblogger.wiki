@@ -119,20 +119,39 @@ void __logger_msg__(const char *fname, int line, const LOGGER *logger, const log
 Instead of calling `__logger_msg__` directly, use these convenient macros:
 
 ```C
-#define logger_log(logger, level, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, level, msg, ##__VA_ARGS__)
-```
+#define logger_logf(logger, level, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, level, msg, __VA_ARGS__)
 
-Additional macros for each log level:
+#define logger_tracef(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, TRACE, msg, __VA_ARGS__)
+#define logger_debugf(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, DEBUG, msg, __VA_ARGS__)
+#define logger_infof(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, INFO, msg, __VA_ARGS__)
+#define logger_warningf(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, WARNING, msg, __VA_ARGS__)
+#define logger_errorf(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, ERROR, msg, __VA_ARGS__)
+#define logger_fatalf(logger, msg, ...) \
+__logger_msg__(__FILE__, __LINE__, logger, FATAL, msg, __VA_ARGS__)
 
-```C
-#define logger_trace(logger, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, TRACE, msg, ##__VA_ARGS__)
-#define logger_debug(logger, msg, ...) \
-__logger_msg__(__FILE__, __LINE__, logger, DEBUG, msg, ##__VA_ARGS__)
-// Other level macros follow...
+#define logger_log(logger, level, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, level, msg)
+
+#define logger_trace(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, TRACE, msg)
+#define logger_debug(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, DEBUG, msg)
+#define logger_info(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, INFO, msg)
+#define logger_warning(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, WARNING, msg)
+#define logger_error(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, ERROR, msg)
+#define logger_fatal(logger, msg) \
+__logger_msg__(__FILE__, __LINE__, logger, FATAL, msg)
 ```
-Can be formatted string similar to `printf`.
+An important note is that to avoid using any extensions beyond standard C, it necessary to have two seperated set of macros for printing log messages, using `logger_levelf` required you to put **at least one** variadic arguements, meaning that you have to use formatted string always, that's why this library provide the second set without f that just log the string. 
 
 ---
 With these steps, you should be able to use the logging library easily. Further updates to the documentation will include more details about the functions, but this should be enough to get you started.
