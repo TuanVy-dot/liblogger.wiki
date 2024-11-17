@@ -24,8 +24,8 @@ The library give you some default printers for common format such as `%c`, `%d`,
 void __logger_print_ch__(FILE *f, char *pCh); /* print as ASCII char %c specifier */
 void __logger_print_i__(FILE *f, int *pI); /* print using %d specifier */
 void __logger_print_f__(FILE *f, double *pF); /* print using %f specifier (same as %lf) */
-void __logger_print_str__(FILE *f, char **pS); /* print using %s specifier */
-void __logger_print_ptr__(FILE *f, void **pPtr); /* print using %p specifiers */
+void __logger_print_s__(FILE *f, char **pS); /* print using %s specifier */
+void __logger_print_p__(FILE *f, void **pPtr); /* print using %p specifiers */
 ```
 Those are nothing but fprintf, and the name is really verbose with namespace to prevent name conflict, but you might use the following macros
 ```C
@@ -33,7 +33,7 @@ Those are nothing but fprintf, and the name is really verbose with namespace to 
 #define PRINT_D __logger_print_i__
 #define PRINT_F __logger_print_f__
 #define PRINT_S __logger_print_s__
-#define PRINT_P __logger_print_ptr__
+#define PRINT_P __logger_print_p__
 ```
 You might as well find yourself work with some custom types and want to print it yourself, to do that, you can create a function that accept 2 parameters, `FILE *` and a pointer of that type. For example a printer for `struct Person` would be like:
 ```C
