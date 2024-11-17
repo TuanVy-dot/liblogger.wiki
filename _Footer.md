@@ -12,4 +12,6 @@
 
 [[Log messages]]
 
+[[Log array]]
+
 [[Examples]]
